@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teal onboarding — Y TREE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0C3534; --ink-deep:#082423; --mist:#F2F5F4; --card:#FFFFFF;
+  --act:#147A68; --act-soft:#E3F0EC; --text:#17231F; --muted:#5C6B66;
+  --line:#DCE5E2; --warn:#B4690E; --warn-soft:#FBF1E2; --ok:#147A68;
+  --serif:'Fraunces',Georgia,serif; --sans:'Albert Sans',-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--ink-deep);color:var(--text);min-height:100vh}
+.topbar{display:flex;align-items:center;gap:16px;padding:14px 22px;color:#D8E4E0;flex-wrap:wrap}
+.topbar .brand{font-family:var(--serif);font-size:17px;letter-spacing:.04em;color:#fff}
+.topbar .brand span{color:#7FC4B2}
+.topbar .spacer{flex:1}
+.stage{display:flex;justify-content:center;align-items:flex-start;gap:28px;padding:10px 22px 50px;flex-wrap:wrap}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{width:384px;height:768px;background:var(--mist);border-radius:38px;border:8px solid #04100F;
+  box-shadow:0 30px 70px rgba(0,0,0,.45);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.statusbar{height:34px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;font-size:11.5px;font-weight:600;color:var(--text)}
+.screen-area{flex:1;overflow-y:auto;scrollbar-width:thin}
+.nav{display:flex;align-items:center;gap:14px;color:#C9D8D3;font-size:13px}
+.nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;
+  color:#E7F0ED;font-size:16px;cursor:pointer}
+.nav button:hover,.nav button:focus-visible{background:rgba(255,255,255,.12);outline:none}
+.dots{display:flex;gap:7px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:.2s}
+.dots i.on{background:#7FC4B2;transform:scale(1.3)}
+.scr{display:none;padding:18px 22px 30px;animation:fade .28s ease}
+.scr.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.scr{animation:none}.dots i{transition:none}}
+.eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--act);margin-bottom:10px}
+.h{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.18;color:var(--ink);margin-bottom:10px}
+.sub{font-size:14px;line-height:1.55;color:var(--muted);margin-bottom:18px}
+.progress{margin:2px 0 16px}
+.progress .pmeta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.progress .bar{height:5px;border-radius:3px;background:#DFE8E5;overflow:hidden}
+.progress .bar i{display:block;height:100%;background:var(--act);border-radius:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.cta{display:block;width:100%;text-align:center;background:var(--ink);color:#fff;font-family:var(--sans);
+  font-size:15px;font-weight:600;padding:15px;border-radius:14px;border:none;cursor:pointer;margin-top:6px}
+.cta:hover,.cta:focus-visible{background:#11423F;outline:none}
+.ghost{display:block;text-align:center;font-size:13px;color:var(--muted);margin-top:12px;text-decoration:underline;
+  text-underline-offset:3px;background:none;border:none;width:100%;cursor:pointer;font-family:var(--sans)}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
+.steprow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.steprow:last-child{border-bottom:none}
+.steprow .n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--act-soft);color:var(--act);
+  font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steprow .t{flex:1;font-size:14px;font-weight:600}
+.steprow .min{font-size:11.5px;color:var(--muted);background:var(--mist);padding:3px 9px;border-radius:999px;font-weight:600}
+.notice{background:var(--act-soft);border:none;border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.5;color:#0E4A40;margin-bottom:12px}
+.notice b{display:block;margin-bottom:2px}
+.drop{border:1.5px dashed #AFC6BF;border-radius:16px;background:#FBFDFC;padding:26px 16px;text-align:center;margin-bottom:12px}
+.drop .ic{font-size:26px;margin-bottom:6px}
+.drop b{display:block;font-size:14.5px;margin-bottom:3px}
+.drop span{font-size:12.5px;color:var(--muted)}
+.file{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;font-weight:600}
+.file .ok{margin-left:auto;color:var(--ok);font-size:12px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips span{font-size:11.5px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.reveal-hero{background:linear-gradient(160deg,#0C3534 0%,#10524A 70%,#147A68 100%);border-radius:18px;
+  padding:24px 20px 20px;color:#fff;margin-bottom:14px}
+.reveal-hero .lbl{font-size:11px;font-weight:700;letter-spacing:.14em;color:#9FD8C9;margin-bottom:6px}
+.reveal-hero .amt{font-family:var(--serif);font-size:42px;font-weight:500;letter-spacing:-.01em}
+.alloc{display:flex;height:9px;border-radius:5px;overflow:hidden;margin:16px 0 8px}
+.alloc i:nth-child(1){background:#9FD8C9}.alloc i:nth-child(2){background:#5EB39E}.alloc i:nth-child(3){background:#2E7F6E}
+.alloc-key{display:flex;gap:12px;font-size:11px;color:#CFE8E0;flex-wrap:wrap}
+.alloc-key b{font-weight:700;color:#fff}
+.prov{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin-bottom:8px}
+.prov .logo{width:34px;height:34px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff}
+.prov .pi{flex:1}.prov .pi b{display:block;font-size:13.5px}.prov .pi span{font-size:11.5px;color:var(--muted)}
+.prov .st{font-size:11.5px;font-weight:700;color:var(--ok)}
+.termrow{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.termrow:last-child{border:none}
+.termrow .ic{flex:none;width:30px;height:30px;border-radius:9px;background:var(--act-soft);color:var(--act);
+  display:flex;align-items:center;justify-content:center;font-size:14px}
+.termrow b{display:block;font-size:13.5px}
+.termrow span{color:var(--muted);font-size:12.5px}
+.terms-scroll{height:84px;overflow-y:auto;background:var(--mist);border-radius:10px;padding:10px 12px;font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0}
+.agree{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.4;margin-bottom:6px}
+.agree .cb{width:19px;height:19px;flex:none;border-radius:5px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;margin-top:1px}
+.push{background:var(--ink);color:#fff;border-radius:14px;padding:11px 14px;display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;font-size:12.5px;line-height:1.4}
+.push .app{width:26px;height:26px;flex:none;border-radius:7px;background:#147A68;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px}
+.push b{display:block;font-size:12.5px}
+.push span{opacity:.8;font-size:11.5px}
+.kyc{border-radius:14px;border:1px solid var(--line);background:#fff;padding:14px;margin-bottom:10px}
+.kyc .kh{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
+.kyc .badge{margin-left:auto;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+.kyc.done .badge{background:var(--act-soft);color:var(--ok)}
+.kyc.fix{border-color:#E8C99A;background:var(--warn-soft)}
+.kyc.fix .badge{background:#F3DDBC;color:var(--warn)}
+.kyc .why{font-size:12.5px;color:#6B5232;line-height:1.5;margin:9px 0 11px}
+.kyc .acts{display:flex;gap:8px}
+.kyc .acts button{flex:1;font-family:var(--sans);font-size:12.5px;font-weight:600;padding:10px;border-radius:10px;cursor:pointer}
+.kyc .acts .a1{background:var(--ink);color:#fff;border:none}
+.kyc .acts .a2{background:#fff;border:1px solid #D9C8A8;color:#6B5232}
+.acct{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 13px;margin-bottom:8px}
+.acct .pi{flex:1}.acct .pi b{display:block;font-size:13.5px}.acct .pi span{font-size:11.5px;color:var(--muted)}
+.acct .conf{font-size:11.5px;font-weight:700;color:var(--ok);background:var(--act-soft);padding:5px 11px;border-radius:999px;border:none;cursor:pointer}
+.acct.miss{border-color:#E8C99A;background:var(--warn-soft)}
+.acct.miss .conf{background:#F3DDBC;color:var(--warn)}
+.src{font-size:11px;color:var(--muted);margin-top:2px}
+.sig{background:#fff;border:1px solid var(--line);border-radius:16px;height:150px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;position:relative}
+.sig svg{width:65%}
+.sig .clear{position:absolute;bottom:8px;right:12px;font-size:11.5px;color:var(--muted);text-decoration:underline;background:none;border:none;cursor:pointer;font-family:var(--sans)}
+.tl{position:relative;padding-left:26px;margin:4px 0 14px}
+.tl:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tle{position:relative;padding-bottom:18px}
+.tle:last-child{padding-bottom:0}
+.tle .pt{position:absolute;left:-26px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--ok)}
+.tle.done .pt{background:var(--act);border-color:var(--act);color:#fff}
+.tle.bill .pt{border-color:var(--ink);background:var(--ink);color:#fff}
+.tle .when{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--act);margin-bottom:2px}
+.tle b{display:block;font-size:14px;margin-bottom:2px}
+.tle span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+.tle .mini{display:inline-block;margin-top:7px;font-size:12px;font-weight:600;color:var(--ink);background:var(--act-soft);border:none;padding:8px 14px;border-radius:999px;cursor:pointer}
+.billnote{background:var(--ink);color:#E7F0ED;border-radius:13px;padding:12px 14px;font-size:12.5px;line-height:1.5;margin-bottom:12px}
+.billnote b{color:#fff}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">Y&nbsp;TREE <span>· Teal onboarding</span></div>
+  <div class="spacer"></div>
+  <div class="nav">
+    <button id="prev" aria-label="Previous screen">←</button>
+    <div class="dots" id="dots"></div>
+    <button id="next" aria-label="Next screen">→</button>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>Y TREE</span><span>●●●</span></div>
+      <div class="screen-area" id="screens">
+
+        <!-- 1 · KICK-OFF -->
+        <section class="scr on">
+          <div class="eyebrow">TEAL · GETTING STARTED</div>
+          <div class="h">Welcome, Maya. Let's get your finances in one place.</div>
+          <p class="sub">About 15 minutes of your time, whenever suits you. We set everything else up around what you give us.</p>
+          <div class="card">
+            <div class="steprow"><div class="n">1</div><div class="t">Upload your statements</div><div class="min">~5 min</div></div>
+            <div class="steprow"><div class="n">2</div><div class="t">Sign your terms</div><div class="min">~2 min</div></div>
+            <div class="steprow"><div class="n">3</div><div class="t">Verify your identity</div><div class="min">~4 min</div></div>
+            <div class="steprow"><div class="n">4</div><div class="t">Confirm your accounts</div><div class="min">~2 min</div></div>
+            <div class="steprow"><div class="n">5</div><div class="t">One signature</div><div class="min">~1 min</div></div>
+          </div>
+          <div class="notice"><b>No surprises on billing.</b> Your fee starts only when your account is activated after our review — we'll show you the exact date before it happens.</div>
+          <button class="cta">Start with your statements</button>
+          <p class="foot">Pause anytime — we save as you go.</p>
+        </section>
+
+        <!-- 2 · UPLOAD -->
+        <section class="scr">
+          <div class="progress"><div class="pmeta"><span>Step 1 of 5</span><span>~13 min left</span></div><div class="bar"><i style="width:12%"></i></div></div>
+          <div class="h" style="font-size:23px">Upload your statements</div>
+          <p class="sub">One statement saves you typing every account number — we read them and fill in your accounts for you.</p>
+          <div class="drop"><div class="ic">⇪</div><b>Add PDFs or photos</b><span>From your phone, your email, or your provider's app</span></div>
+          <div class="file">📄 Aviva pension — annual statement.pdf <span class="ok">Added ✓</span></div>
+          <div class="file">📄 HL ISA — Mar 2026.pdf <span class="ok">Added ✓</span></div>
+          <div class="file">📄 Barclays — Apr statement.pdf <span class="ok">Added ✓</span></div>
+          <div class="chips"><span>Pensions</span><span>ISAs</span><span>Investment accounts</span><span>Bank statements</span></div>
+          <button class="cta">See what we can read</button>
+          <button class="ghost">Skip — I'll type each account in by hand instead</button>
+        </section>
+
+        <!-- 3 · REVEAL -->
+        <section class="scr">
+          <div class="progress"><div class="pmeta"><span>Step 1 of 5 · done</span><span>~10 min left</span></div><div class="bar"><i style="width:28%"></i></div></div>
+          <div class="h" style="font-size:23px">Here's what we can already see.</div>
+          <div class="reveal-hero">
+            <div class="lbl">YOUR NET POSITION · TODAY</div>
+            <div class="amt" id="networth">£0</div>
+            <div class="alloc"><i style="width:58%"></i><i style="width:27%"></i><i style="width:15%"></i></div>
+            <div class="alloc-key"><span><b>58%</b> Pension</span><span><b>27%</b> ISA</span><span><b>15%</b> Cash</span></div>
+          </div>
+          <div class="prov"><div class="logo" style="background:#1B4FA0">Av</div><div class="pi"><b>Aviva</b><span>Workplace pension</span></div><div class="st">Read ✓</div></div>
+          <div class="prov"><div class="logo" style="background:#3B3B3B">HL</div><div class="pi"><b>Hargreaves Lansdown</b><span>Stocks &amp; Shares ISA</span></div><div class="st">Read ✓</div></div>
+          <div class="prov"><div class="logo" style="background:#00578A">Ba</div><div class="pi"><b>Barclays</b><span>Current account</span></div><div class="st">Read ✓</div></div>
+          <p class="sub" style="margin:10px 0 14px">This view is live in your Y&nbsp;TREE app today — and it sharpens as your full data arrives from your providers.</p>
+          <button class="cta" style="margin-bottom:18px">Keep going — sign your terms</button>
+        </section>
+
+        <!-- 4 · TERMS -->
+        <section class="scr">
+          <div class="progress"><div class="pmeta"><span>Step 2 of 5</span><span>~8 min left</span></div><div class="bar"><i style="width:42%"></i></div></div>
+          <div class="h" style="font-size:23px">Your agreement, in plain terms</div>
+          <div class="card">
+            <div class="termrow"><div class="ic">◆</div><div><b>Ongoing advice plus your Y&nbsp;TREE app</b><span>Your adviser, your data in one place, and advice when it matters.</span></div></div>
+            <div class="termrow"><div class="ic">¤</div><div><b>Your Teal fee is billed quarterly</b><span>Billing starts at activation — after our review, not today. We'll confirm the date with you first.</span></div></div>
+            <div class="termrow"><div class="ic">✎</div><div><b>Anything unclear?</b><span>Message your adviser from the app — replies within one working day.</span></div></div>
+          </div>
+          <div class="terms-scroll">Y TREE Limited — Terms of Service (Teal). 1. Definitions. "Activation" means the date on which your client profile is approved and enabled following our acceptance review… 2. Services. We will provide ongoing financial advice and access to the Y TREE application… 3. Fees. Fees are billed quarterly in arrears from the Activation date…</div>
+          <div class="agree"><div class="cb">✓</div><div>I've read and agree to the Teal terms of service.</div></div>
+          <button class="cta">Agree and sign terms</button>
+        </section>
+
+        <!-- 5 · KYC -->
+        <section class="scr">
+          <div class="push"><div class="app">Y</div><div><b>Y TREE</b><span>One small fix needed on your address document — takes under a minute.</span></div></div>
+          <div class="progress"><div class="pmeta"><span>Step 3 of 5</span><span>~6 min left</span></div><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="h" style="font-size:23px">Verify your identity</div>
+          <div class="kyc done"><div class="kh">🛂 Passport <span class="badge">Verified ✓</span></div></div>
+          <div class="kyc fix">
+            <div class="kh">🏠 Proof of address <span class="badge">Needs one fix</span></div>
+            <div class="why">Your council tax bill is older than three months. A bank statement from the last 90 days works too — you can reuse the Barclays statement you've already uploaded.</div>
+            <div class="acts"><button class="a1">Use my Barclays statement</button><button class="a2">Upload another</button></div>
+          </div>
+          <p class="foot" style="text-align:left">Checks usually clear within minutes. If anything needs another look, we'll tell you exactly what and why — here and by notification.</p>
+        </section>
+
+        <!-- 6 · CONFIRM ACCOUNTS -->
+        <section class="scr">
+          <div class="progress"><div class="pmeta"><span>Step 4 of 5</span><span>~3 min left</span></div><div class="bar"><i style="width:78%"></i></div></div>
+          <div class="h" style="font-size:23px">Confirm your accounts</div>
+          <p class="sub">We filled these in from your statements. Check them — don't retype them.</p>
+          <div class="acct"><div class="pi"><b>Aviva — workplace pension</b><span>Account ••• 4821</span><div class="src">From your Aviva statement</div></div><button class="conf">Confirmed ✓</button></div>
+          <div class="acct"><div class="pi"><b>Hargreaves Lansdown — ISA</b><span>Account ••• 0937</span><div class="src">From your HL statement</div></div><button class="conf">Confirmed ✓</button></div>
+          <div class="acct"><div class="pi"><b>Barclays — current account</b><span>Account ••• 2210</span><div class="src">From your Barclays statement</div></div><button class="conf">Confirmed ✓</button></div>
+          <div class="acct miss"><div class="pi"><b>Vanguard — general account</b><span>We couldn't read this account number</span><div class="src">Mentioned on your HL statement — add it or skip for now</div></div><button class="conf">Add it</button></div>
+          <button class="ghost" style="margin-top:4px">+ Add another account</button>
+          <button class="cta">Looks right — continue</button>
+        </section>
+
+        <!-- 7 · SIGNATURE -->
+        <section class="scr">
+          <div class="progress"><div class="pmeta"><span>Step 5 of 5</span><span>~1 min left</span></div><div class="bar"><i style="width:92%"></i></div></div>
+          <div class="h" style="font-size:23px">One signature</div>
+          <p class="sub">We add this to the forms that let your providers release your data to us — so you don't have to sign each one yourself.</p>
+          <div class="sig">
+            <svg viewBox="0 0 240 70" aria-label="Signature">
+              <path d="M14 50 C 30 14, 44 14, 50 42 C 54 58, 62 56, 70 36 C 80 14, 92 18, 96 40 C 100 56, 112 50, 124 34 L 150 34 M 160 24 C 176 18, 196 20, 208 30 C 218 38, 200 50, 186 46" fill="none" stroke="#0C3534" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <button class="clear">Clear</button>
+          </div>
+          <button class="ghost" style="margin:0 0 8px">Type my signature instead</button>
+          <button class="cta">Finish — see what happens next</button>
+        </section>
+
+        <!-- 8 · WHAT HAPPENS NEXT -->
+        <section class="scr">
+          <div class="eyebrow">ALL DONE</div>
+          <div class="h" style="font-size:24px">That's your part done, Maya.</div>
+          <p class="sub">14 minutes of your time. We take it from here — and you can watch every step in the app.</p>
+          <div class="card">
+            <div class="tl">
+              <div class="tle done"><div class="pt">✓</div><div class="when">TODAY</div><b>Your statements are live in your app</b><span>Your net position and accounts, visible now.</span></div>
+              <div class="tle"><div class="pt"></div><div class="when">BY FRI 13 JUN</div><b>Our review completes</b><span>Our compliance team checks everything you've given us.</span></div>
+              <div class="tle bill"><div class="pt">£</div><div class="when">MON 16 JUN</div><b>Your account activates</b><span>This is the day your quarterly billing starts.</span></div>
+              <div class="tle"><div class="pt"></div><div class="when">1–3 WEEKS</div><b>Your providers send your full data</b><span>We chase them, not you. Progress shown per account in the app.</span></div>
+              <div class="tle"><div class="pt"></div><div class="when">THEN</div><b>Your first advice session</b><span>Your adviser, with your complete picture in front of you both.</span><button class="mini">Book it now</button></div>
+            </div>
+          </div>
+          <div class="billnote"><b>Why tell you the billing date?</b> Because nobody likes a surprise invoice. You'll see exactly what we've done for you in the app before your first bill arrives.</div>
+          <button class="cta">Open your app</button>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const screens=[...document.querySelectorAll('.scr')];
+const dotsEl=document.getElementById('dots');
+let cur=0;
+screens.forEach((_,i)=>{const d=document.createElement('i');if(i===0)d.classList.add('on');dotsEl.appendChild(d);});
+const dots=[...dotsEl.children];
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function countUp(){
+  const el=document.getElementById('networth');
+  if(!el)return;
+  const target=247580;
+  if(reduced){el.textContent='£'+target.toLocaleString('en-GB');return;}
+  const t0=performance.now(),dur=1100;
+  function tick(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+    el.textContent='£'+Math.round(target*e).toLocaleString('en-GB');
+    if(p<1)requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
+}
+function go(i){
+  if(i<0||i>=screens.length)return;
+  screens[cur].classList.remove('on');dots[cur].classList.remove('on');
+  cur=i;
+  screens[cur].classList.add('on');dots[cur].classList.add('on');
+  document.querySelector('.screen-area').scrollTop=0;
+  if(cur===2)countUp();
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+dots.forEach((d,i)=>d.style.cursor='pointer');
+dots.forEach((d,i)=>d.onclick=()=>go(i));
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')go(cur+1);
+  if(e.key==='ArrowLeft')go(cur-1);
+});
+document.querySelectorAll('.scr .cta').forEach(btn=>btn.addEventListener('click',()=>go(cur+1)));
+</script>
+</body>
+</html>
